@@ -67,10 +67,14 @@ Now take a look at the interfaces with ```configure``` then ```show interfaces``
 If any are configured with **DHCP**, you will need to first delete them with ```delete interfaces ethernet eth# address dhcp```
 
 Now, set a description to each interface with:
+
 ```configure```
 ```set interfaces ethernet eth0 description SEC350-WAN```
+
 ```commit```
+
 ```save```
+
 ```exit```
 
 repeat for eth1 and eth 2 for YOURNAME-DMZ and YOURNAME-LAN
@@ -80,10 +84,15 @@ The ```show interfaces``` command should return results similar to this:
 ![image](https://github.com/user-attachments/assets/337b5bc0-de99-466a-9ac7-436ca6402687)
 
 Now set the interfaces for eth1 and eth2 with:
+
 ```configure```
+
 ```set interfaces ethernet eth1 address 172.16.50.2/29```
+
 ```set interfaces ethernet eth2 address 172.16.150.2/24```
+
 ```commit```
+
 ```save```
 
 your ```show interfaces``` should look like this
@@ -97,9 +106,13 @@ Now do the same for your WAN address, but use your assigned address from the spr
 Lastly, we need to set the gateway for the WAN interface, do:
 
 ```configure```
+
 ```set protocols static route 0.0.0.0/0 next-hop 10.0.17.2```
+
 ```set system name-server 10.0.17.2```
+
 ```commit```
+
 ```save```
 
 ![image](https://github.com/user-attachments/assets/159f1376-ff60-4d4e-974c-6e0c4524f8d2)
@@ -134,12 +147,18 @@ Try pinging google.com or 8.8.8.8, it won't work because NAT is not enabled on f
 
 On fw01, run these commands:
 
-configure
+```configure```
+
 ```set nat source rule 10 description "NAT FROM DMZ to WAN"```
+
 ```set nat source rule 10 outbound-interface eth0```
+
 ```set nat source rule 10 source address 172.16.50.0/29```
+
 ```set nat source rule 10 translation address masquerade```
+
 ```commit```
+
 ```save```
 
 ![image](https://github.com/user-attachments/assets/e6acd81e-6c71-4020-bbb0-f4cbe6d972c0)
@@ -194,7 +213,7 @@ And create a sudo user
 
 ![image](https://github.com/user-attachments/assets/c3aa65eb-34fe-4f62-a3b0-daa3b0fd4fad)
 
-** Deliverable 5:  Submit a screenshot of your ifconfig followed by a successful ping to google.com from log01
+## Deliverable 5:  Submit a screenshot of your ifconfig followed by a successful ping to google.com from log01
 
 ![image](https://github.com/user-attachments/assets/8e6d78d4-62db-4663-a2cc-ebcb639a201b)
 
@@ -206,13 +225,13 @@ Install httpd with ```sudo yum install httpd```
 
 Create a firewall to allow http/s traffic with ```sudo firewall-cmd --permanent --add-service=http``` and ```sudo firewall-cmd --permanent --add-service=https```
 
-Then restart firewalld and httpd
+Then restart firewalld and httpd with ```systemctl restart firewalld``` and ```systemctl restart httpd```
 
 ![image](https://github.com/user-attachments/assets/00104a7d-9bc5-4549-ae39-80b4f799aa7f)
 
 # Testing httpd on web01 from rw01
 
-For this to work correctly, we need to add a **static route** to route anything addressed to 72.16.50.0/29 through our 10.0.17.1XX router.
+For this to work correctly, we need to add a **static route** to route anything addressed to 72.16.50.0/29 through our 10.0.17.1XX router. We can do this easily with the GUI
 
 Make sure you use your own IP from the spreadsheet
 
@@ -226,11 +245,21 @@ Then restart your network by deactivating and reactivating with ```nmtui```
 
 ## Configuring rsyslog services on log01
 
-open TCP/UDP port 514:
+open TCP/UDP port 514 with:
+
+```sudo firewall-cmd --permanent --add-port=514/tcp```
+
+and
+
+```sudo firewall-cmd --permanent --add-port=514/udp```
 
 ![image](https://github.com/user-attachments/assets/1e445690-446f-49f1-8b7b-5463b6c4446b)
 
-Ensure rsyslog is running:
+Ensure rsyslog is running with ```systemctl status rsyslog```
+
+and
+
+```sudo firewall-cmd --list-all```
 
 ![image](https://github.com/user-attachments/assets/5f0c7d95-4406-4a1b-8759-25b57d836713)
 
@@ -240,7 +269,7 @@ Now modify the syslog config file with ```sudo nano /etc/rsyslog.conf``` and unc
 
 ![image](https://github.com/user-attachments/assets/8cd66d44-b0ff-4abc-95e1-820cbbb412cc)
 
-Now restart, and make sure it is listening with ```netstat -tupan | grep 514```
+Now restart with ```systmctl restart rsyslog``` and make sure it is listening with ```netstat -tupan | grep 514```
 
 ![image](https://github.com/user-attachments/assets/668a489c-e73b-4ccb-803d-b07e86d2d047)
 
@@ -250,7 +279,7 @@ Install with ```sudo yum install rsyslog```
 
 ![image](https://github.com/user-attachments/assets/956dc1ba-eb67-4e45-ab38-e2cdc543d3e8)
 
-Create a new file /etc/rsyslog.d/sec350.conf and add the following line:
+Create a new file /etc/rsyslog.d/sec350.conf with ```nano``` and add the following line:
 
 ![image](https://github.com/user-attachments/assets/df354d69-0927-444a-9808-4244eb18af6a)
 
@@ -269,5 +298,3 @@ send a syslog test message on web01 using ```logger -t test TESTFROMWEB01TOLOG01
 From rw01, use a SSH session to login to web01, from that SSH session login to log01.
 
 ![image](https://github.com/user-attachments/assets/18cfe157-ee0a-45b8-97e4-0fdefe9af2c9)
-
-# Deliverable 9.  VYOS Tech Journal Entry.  Create a standalone article on vyos. Make sure you document those commands used during this course of this lab like setting the hostname, interfaces, gateway, dns, nat and dns forwarding Provide a link. 

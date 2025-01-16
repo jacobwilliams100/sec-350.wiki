@@ -269,3 +269,5 @@ send a syslog test message on web01 using ```logger -t test TESTFROMWEB01TOLOG01
 From rw01, use a SSH session to login to web01, from that SSH session login to log01.
 
 ![image](https://github.com/user-attachments/assets/18cfe157-ee0a-45b8-97e4-0fdefe9af2c9)
+
+# Deliverable 9.  VYOS Tech Journal Entry.  Create a standalone article on vyos. Make sure you document those commands used during this course of this lab like setting the hostname, interfaces, gateway, dns, nat and dns forwarding Provide a link. 

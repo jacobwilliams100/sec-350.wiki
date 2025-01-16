@@ -69,6 +69,7 @@ If any are configured with **DHCP**, you will need to first delete them with ```
 Now, set a description to each interface with:
 
 ```configure```
+
 ```set interfaces ethernet eth0 description SEC350-WAN```
 
 ```commit```

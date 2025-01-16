@@ -49,11 +49,17 @@ Now you may boot it up and log in with the credentials from the default VM passw
 ![image](https://github.com/user-attachments/assets/cc9a900d-06bb-41a3-8a1a-d402c2ffe458)
 
 Set the hostname with: 
+
 ```configure```
+
 ```set system host-name fw1-(yourname)```
+
 ```commit```
+
 ```save```
+
 ```exit```
+
 ```exit```
 
 ![image](https://github.com/user-attachments/assets/919b25ac-eb36-4606-8367-72f7bf8327d4)

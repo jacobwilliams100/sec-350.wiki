@@ -38,3 +38,8 @@ On web01 (CENTOS), the process is identical except:
 
 On log01, the process is identical to web01 since they are both CENTOS.
 
+## Deliverable 3.  Provide a screenshot similar to the one below that shows increased fidelity as well as timezone/offset information for log01.
+
+![{3CD5EFAD-DDE2-4B7A-91FB-69A3411FDFAA}](https://github.com/user-attachments/assets/aadc65f1-cfde-4327-a96e-8e3717216935)
+
+## Deliverable 4.  Create a Tech Journal page on time settings for various operating system logs, you can start with ubuntu and rocky linux.  How do you enhance the logs so that time stamp information is captured? Provide a link.

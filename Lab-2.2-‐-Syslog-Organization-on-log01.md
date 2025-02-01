@@ -220,5 +220,3 @@ Simply log in and enter ```sudo passwd```
 ### Reflection
 
 This lab was medium difficulty in my opinion. Most of the steps were pretty easy to follow, but I got caught up a couple times. The first mistake I made was forgetting to restart rsyslog, which was keeping the logs from sending. The other difficult part was installing tree on the deprecated CENTOS 7. That involved manually updating the repositories to newer ones, but I am glad that I learned how to do that. I had no idea that rSyslog was so granular in how it collects logs, and that I could configure it to send its logs to another computer. I can see how this would be very useful for a network administrator or security professional. I wonder if there are any GUI tools for viewing these logs, perhaps even in real time?
-
-## Reflection

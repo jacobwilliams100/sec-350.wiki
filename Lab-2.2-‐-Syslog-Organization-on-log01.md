@@ -174,7 +174,8 @@ Lastly, install tree. This is very difficult because the repos on this version o
 
 * ```nano /etc/yum.repos.d/CentOS-Base.repo``` and replace the contents with this:
 
-```[base]
+```
+[base]
 name=CentOS-7 - Base
 baseurl=http://vault.centos.org/centos/7/os/$basearch/
 gpgcheck=1
@@ -193,7 +194,8 @@ name=CentOS-7 - Extras
 baseurl=http://vault.centos.org/centos/7/extras/$basearch/
 gpgcheck=1
 enabled=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7```
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+```
 
 * ```sudo yum clean all```
 

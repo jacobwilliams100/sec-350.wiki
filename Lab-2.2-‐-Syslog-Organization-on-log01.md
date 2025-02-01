@@ -2,17 +2,21 @@ We will spend considerable time both implementing security controls and the mean
 
 # Set up mgmt01
 
-## 1. Mgmt01 should be placed on your LAN (update VMware adapter)
+### 1. Mgmt01 should be placed on your LAN (update VMware adapter)
 
 ![image](https://github.com/user-attachments/assets/4bf052bb-14ab-42f3-bae3-93be4ec10cc8)
 
-## 2. Give it the appropriate IP address
+### 2. Give it the appropriate IP address
+
+easiest way is ```nmtui```
 
 Correct address from spreadsheet is ```192.16.50.10/24```
 
+Gateway and DNS are both ```172.16.150.2```
+
 ![image](https://github.com/user-attachments/assets/65ac0b91-041f-4989-9d28-882daa8b5309)
 
-## 3. Change the default password and create a named administrative user.
+### 3. Change the default password and create a named administrative user.
 
 To change the default password, simply enter ```passwd```
 
@@ -26,7 +30,7 @@ and then switch to the new user with ```su (username)```
 
 ![image](https://github.com/user-attachments/assets/49698399-8725-47eb-8537-92fb18d6be5a)
 
-## 4. NAT source rule for LAN
+### 4. NAT source rule for LAN
 
 Switch over to **fw01**
 
@@ -52,4 +56,26 @@ Do these commands to set up NAT for the LAN interface:
 
 Then run these commands to set up DNS forwarding for the LAN interface:
 
+```set service dns forwarding listen-address 172.16.150.2```
+
+```set service dns forwarding allow-from 172.16.150.0/24```
+
+```commit```
+
+```save```
+
 ![image](https://github.com/user-attachments/assets/bd366bc6-b37e-47fe-bd88-3e78ff519691)
+
+Now make sure mgmt has connection, try pinging google.com. If it doesn't immediately work, do a quick deactivate/reactivate with ```nmtui```
+
+![image](https://github.com/user-attachments/assets/e5566ddc-8641-48ff-b401-c2d177751aa2)
+
+### 5. Install Chrome Remote Desktop on mgmt01.
+
+Open Google chrome, turn on Sync, and log in
+
+![image](https://github.com/user-attachments/assets/39e37efb-6bb1-44a0-95ab-ae6cbb6d5024)
+
+![image](https://github.com/user-attachments/assets/c4d4afed-7bb5-4dc0-a81d-127ddfef3f05)
+
+Go to remotedesktop.google.com

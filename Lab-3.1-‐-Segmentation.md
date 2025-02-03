@@ -12,7 +12,7 @@ Start by putting it on your LAN network
 
 ![{530196EC-F314-4216-9378-7C568D9E9DBE}](https://github.com/user-attachments/assets/59df8251-c14d-4781-a221-d172ff5e478e)
 
-Go to **Settings->Add someone else to this PC**
+Start it up, log in with default creds, and go to **Settings->Add someone else to this PC**
 
 ![{918B3B57-B8F8-4106-A22A-DC0D0C0B0739}](https://github.com/user-attachments/assets/e1263d17-d49c-4192-9bc6-d5dad630f531)
 

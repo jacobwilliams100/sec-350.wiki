@@ -47,3 +47,41 @@ Then, after rebooting, go to **Control Panel->Network and Internet->Network and 
 
 In week 1 you created a NAT source rule 10 for the DMZ. In week 2, you created a new NAT source rule 20 for the LAN. In this lab, create a source rule 30 for NAT FROM MGMT to WAN.
 
+The correct sequence is:
+
+```configure```
+
+```set nat source rule 30 description "NAT FROM MGMT TO WAN"```
+
+```set nat source rule 30 outbound-interface eth0```
+
+```set nat source rule 30 source address 172.16.200.0/28```
+
+```set nat source rule 30 translation address masquerade```
+
+```commit```
+
+```save```
+
+## Deliverable 1:  Validate LAN access (you will test MGMT later) Provide a screenshot similar (change the IP address) to the one below.
+
+From WKS01:
+* show results of the whoami command
+* hostname command
+* ping champlain.edu
+
+![{231EB8EC-D9C9-4A8B-AC76-C2193EF9A189}](https://github.com/user-attachments/assets/b05307f8-308d-4612-b978-f0cdb6d305ea)
+
+## Deliverable 2:  You should also be able to get to your DMZ based web server from WKS01.  Provide a screenshot from WKS01 similar to the one below:
+
+![{24710DE0-8776-42DF-8FD2-99BF7A3D1D23}](https://github.com/user-attachments/assets/d6d2c504-7eed-4410-9083-62fcdaff5c1c)
+
+# Step 3: Configure fw-mgmt
+
+The Management Firewall is going to separate the main LAN production network from the systems used by administrators to manage this network (MGMT). You will configure the two interfaces as shown below.
+
+![image](https://github.com/user-attachments/assets/e7b355c5-5dc6-4bd0-9342-43a3e2d4f515)
+
+Start it up, and set the hostname to **fw-mgmt-yourname**
+
+

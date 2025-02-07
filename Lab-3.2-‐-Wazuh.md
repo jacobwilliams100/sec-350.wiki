@@ -6,8 +6,6 @@ For a single node installation of Wazuh, run the following command on jump:
 
 ```curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a -i```
 
-![image](https://github.com/user-attachments/assets/b38f5c4b-c7ea-43c3-81be-fc56b5aa68e2)
-
 It will look a bit like this when it is finished:
 
 ![image](https://github.com/user-attachments/assets/64cf63b3-46ba-42f3-9215-0b47f0532732)

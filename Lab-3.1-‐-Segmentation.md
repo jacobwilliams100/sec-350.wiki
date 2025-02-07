@@ -145,6 +145,8 @@ Do:
 
 ```save```
 
+![image](https://github.com/user-attachments/assets/fef22dee-0d61-4e36-8080-538fd3ba048e)
+
 Switch to fw-mgmt, Enable RIP on eth0(LAN) and advertise the MGMT network
 
 Do:
@@ -155,9 +157,79 @@ Do:
 
 ```set protocols rip network '172.16.200.0/28'```
 
-![image](https://github.com/user-attachments/assets/2145d2da-cf45-4399-a996-b1d20c64feb6)
+```commit```
 
+```save```
+
+![image](https://github.com/user-attachments/assets/2145d2da-cf45-4399-a996-b1d20c64feb6)
 
 ![image](https://github.com/user-attachments/assets/f7ac07da-6d8a-4cc5-a97f-3ed85d80c4b3)
 
+On fw01, you should have already allowed NAT traffic from the MGMT network (rule 30).
 
+## Deliverable 3.  On mgmt02, provide a screenshot similar to the following one
+
+![image](https://github.com/user-attachments/assets/14576113-3a7b-4a30-b0e6-097bc47409a0)
+
+# Step 6: Shutdown log01
+
+Say goodbye to your syslog server, if you are done with all previous labs, feel free to turn it off.  We are going to configure a new box called wazuh that will capture security relevant logs from configured systems.
+
+![image](https://github.com/user-attachments/assets/51b69c22-c55b-4f07-ab43-ba806ff4dd63)
+
+# Step7: Configure server wazuh
+
+jump is a new ubuntu server for logging. Start by throwing it on MGMT network, power on, log in
+
+![image](https://github.com/user-attachments/assets/2ba11b51-fc88-426d-a212-d87d2dd458ea)
+
+To configure IP, do ```sudo nano /etc/netplan/00-installer-config.yaml```
+
+Make it look like this:
+
+![image](https://github.com/user-attachments/assets/e82ac787-0e65-4e4e-a118-582b7aceaba6)
+
+* IP: 172.16.200.10/28
+* Gateway:  172.16.200.2
+* DNS: 172.16.200.2	
+
+Save and exit with ```ctrl + x```
+
+then apply the settings with ```sudo netplan apply```
+
+And change the hostname with ```sudo hostnamectl set-hostname wazuh-jake```
+
+And create a named sudo user with ```sudo adduser (yourname)``` and ```sudo usermod -aG sudo (yourname)```
+
+## Deliverable 4.  On Wazuh, provide a screenshot similar to the one below that shows your correct hostname, named administrative (sudo) user logged in and able to ping google.com and curl your web server.
+
+![image](https://github.com/user-attachments/assets/fbe4d80f-a7b4-4541-a838-b7d604d2dd9b)
+
+# Step 8: Update client logging configurations
+
+fw01 and web01 have stale syslog configurations because we have decommissioned log01.  Remove those log forwarding messages from the vyos syslog configuration and the web01 client configuration.  In the near future, our wazuh agents will forward specific messages (instead of all of them)
+
+On web01, remove your rsyslog dropin configuration from /etc/rsyslog.d
+
+Do ```nano /etc/rsyslog.d``` and comment out both lines, save and quit
+
+![image](https://github.com/user-attachments/assets/aecaff15-22e1-4e2a-b713-d31e733eeb7d)
+
+On fw1, remove syslog host 172.16.50.5 setting from configuration
+
+do:
+
+```configure```
+
+```delete system syslog host 172.16.50.5 facility authpriv level info```
+
+```commit```
+
+```save```
+
+![image](https://github.com/user-attachments/assets/5f61d9b3-426f-43d1-b912-e0a2d92a5f6a)
+
+## Deliverable 5.  On mgmt1, provide a screenshot similar to the one below showing:
+ssh from mgmt1 on LAN to wazuh on MGMT
+another ping to google
+traceroute to champlain.edu with 4 hops

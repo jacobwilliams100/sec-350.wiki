@@ -61,3 +61,16 @@ Then use the systemctl commands provided by Wazuh to Start the Wazuh agent on we
 ![image](https://github.com/user-attachments/assets/e6634391-d9d2-4c4b-94bc-5869af44babc)
 
 ![image](https://github.com/user-attachments/assets/62e6e8e4-b7df-4e14-bc6f-3e2cc0a174b0)
+
+## Deliverable 2.  Provide a wazuh screenshot that shows the registered agent on web01
+
+![image](https://github.com/user-attachments/assets/30cdc643-689d-4a4b-8587-4272666f1fc6)
+
+![image](https://github.com/user-attachments/assets/5ca510da-44fa-40e7-bbd7-ae08176b303a)
+
+## Deliverable 3.  Attempt an ssh login using an invalid user on web01 similar to the screenshot below.  Search web01's wazuh security events until you find the associated event.
+
+![image](https://github.com/user-attachments/assets/fa23cec4-27a9-4878-be07-aff3429a4f12)
+
+## Deliverable 4. Create a wazuh article in your tech journal.  Cover the installation of the server, including agent installation.  Find out where the agent files are located and peruse that directory structure.
+

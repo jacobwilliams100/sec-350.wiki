@@ -230,6 +230,8 @@ do:
 ![image](https://github.com/user-attachments/assets/5f61d9b3-426f-43d1-b912-e0a2d92a5f6a)
 
 ## Deliverable 5.  On mgmt1, provide a screenshot similar to the one below showing:
-ssh from mgmt1 on LAN to wazuh on MGMT
-another ping to google
-traceroute to champlain.edu with 4 hops
+* ssh from mgmt1 on LAN to wazuh on MGMT
+* another ping to google
+* traceroute to champlain.edu with 4 hops
+
+

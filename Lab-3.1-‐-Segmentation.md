@@ -111,6 +111,8 @@ Give it these IP Settings:
 * Gateway:  172.16.200.2
 * DNS:  172.16.200.2
 
+![image](https://github.com/user-attachments/assets/8e03d621-60e4-4622-93b6-647b5a2f4c89)
+
 Then create a named local admin in **lusrmgr**
 
 ![image](https://github.com/user-attachments/assets/8f74b652-3569-473d-a3b5-4733775af7eb)

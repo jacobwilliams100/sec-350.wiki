@@ -82,6 +82,43 @@ The Management Firewall is going to separate the main LAN production network fro
 
 ![image](https://github.com/user-attachments/assets/e7b355c5-5dc6-4bd0-9342-43a3e2d4f515)
 
-Start it up, and set the hostname to **fw-mgmt-yourname**
+Start it up, and set the hostname to **fw-mgmt-yourname** with ```set system host-name fw-mgmt-(yourname)```
+
+![image](https://github.com/user-attachments/assets/bfd69056-a42f-4d7e-a143-d7b4284aa663)
+
+Then set the eth0 interface IP to **172.16.150.3/24** and eth1 to **172.16.200.2/28**
+
+![image](https://github.com/user-attachments/assets/9ffa738c-a11d-48ef-9929-51a9935e64c8)
+
+Then set the LAN gateway **(172.16.150.2)** which is **fw01**
+
+As well as DNS **(Also fw01)**
+
+and also DNS forwarding
+
+![image](https://github.com/user-attachments/assets/6cc4e94c-dbbf-4550-8dfa-acf711953a61)
+
+# Step 4: Configure mgmt02
+
+Place it on the MGMT network and boot up
+
+![image](https://github.com/user-attachments/assets/f6328b88-b949-4644-abf0-faf60bc6d630)
+
+Give it these IP Settings:
+
+* IP Address:  172.16.200.11
+* Netmask:  255.255.255.240 (yes this is a /28)
+* Gateway:  172.16.200.2
+* DNS:  172.16.200.2
+
+Then create a named local admin in **lusrmgr**
+
+![image](https://github.com/user-attachments/assets/8f74b652-3569-473d-a3b5-4733775af7eb)
+
+![image](https://github.com/user-attachments/assets/bc6d1dc6-9490-4f85-9838-e39e17193a1a)
+
+Finally, change the hostname to **mgmt02-yourname** using **Command Prompt->sconfig**
+
+![image](https://github.com/user-attachments/assets/512cb87b-1756-4e40-be5e-4b0908028408)
 
 

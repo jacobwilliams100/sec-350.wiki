@@ -123,4 +123,41 @@ Finally, change the hostname to **mgmt02-yourname** using **Command Prompt->scon
 
 ![image](https://github.com/user-attachments/assets/512cb87b-1756-4e40-be5e-4b0908028408)
 
+It will ask you to restart, this is ok.
+
+# Step 5: RIP on FW1 and FW-MGMT
+
+Rather than double NAT from MGMT to LAN and LAN to WAN we will implement RIP which will greatly simplify the routing from MGMT to LAN.  It will also increase our visibility for sensors outside of the MGMT network.
+
+We are going to configure fw1 and fw-mgmt in such a way that they know of each other's attached networks.  This should be a refresher from NET150 and NET215 however we will be using vyos and not packet tracer.
+
+On fw01, enable RIP on eth2(LAN) and advertise the DMZ Network
+
+Do:
+
+```configure```
+
+```set protocols rip interface eth2```
+
+```set protocols rip network 172.16.50.0/29```
+
+```commit```
+
+```save```
+
+Switch to fw-mgmt, Enable RIP on eth0(LAN) and advertise the MGMT network
+
+Do:
+
+```configure```
+
+```set protocols rip interface eth0```
+
+```set protocols rip network '172.16.200.0/28'```
+
+![image](https://github.com/user-attachments/assets/2145d2da-cf45-4399-a996-b1d20c64feb6)
+
+
+![image](https://github.com/user-attachments/assets/f7ac07da-6d8a-4cc5-a97f-3ed85d80c4b3)
+
 

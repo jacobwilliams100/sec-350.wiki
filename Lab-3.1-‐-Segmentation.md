@@ -234,4 +234,13 @@ do:
 * another ping to google
 * traceroute to champlain.edu with 4 hops
 
+![image](https://github.com/user-attachments/assets/82a2f17e-cd36-4007-b7e1-9f01d1ce12d1)
+
+![image](https://github.com/user-attachments/assets/5f93ec4d-8075-4c03-a825-adabce358618)
+
+# Deliverable 6.  A screenshot similar to the one below that shows a ping from web01 to wazuh.
+
+![image](https://github.com/user-attachments/assets/ff00c921-8ece-4897-80d5-cd0a499e69bc)
+
+# Deliverable 7.  export the firewall configurations at the end of week 3 for fw-mgmt and fw1.  The following command line will provide the most usable format.  Provide screenshots or links to your firewall configurations in github.
 

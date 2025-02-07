@@ -156,7 +156,7 @@ Switch to rw01, and SSH into web01 with the command: ```ssh (username)@10.16.50.
 
 We are going to adjust the vyos configuration to send authentication messages from fw01 to log01.  Note, vyos does produce a ton of useless authentication messages which we are going to have to deal with at some point.
 
-Switch to fw01, and enter ```set system syslog host 172.16.50.5 facility auth priv level info```
+Switch to fw01, and enter ```set system syslog host 172.16.50.5 facility authpriv level info```
 
 then ```commit``` and ```save```
 

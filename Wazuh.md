@@ -42,3 +42,5 @@ If it worked properly, you should be able to see it in the **Agents** screen fro
 
 ![410782949-30cdc643-689d-4a4b-8587-4272666f1fc6](https://github.com/user-attachments/assets/215531c1-6ed9-4a2e-a404-0d990578442f)
 
+# Wazuh Agent
+

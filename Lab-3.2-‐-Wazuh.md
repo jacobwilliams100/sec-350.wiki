@@ -72,3 +72,10 @@ Then use the systemctl commands provided by Wazuh to Start the Wazuh agent on we
 
 ## Deliverable 4. Create a wazuh article in your tech journal.  Cover the installation of the server, including agent installation.  Find out where the agent files are located and peruse that directory structure.
 
+See here:
+
+[Wazuh](https://github.com/jacobwilliams100/sec-350/wiki/Wazuh)
+
+## Reflection
+
+I actually really enjoyed this lab. Wazuh was super intuitive to set up, and everything worked perfectly the first try. It reminds me a bit of Velociraptor, which I have used in another class, but with a stronger focus on logging rather than threat detection. The Wazuh developers have done a great job making it easy to set up and deploy.

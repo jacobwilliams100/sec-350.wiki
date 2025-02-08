@@ -44,3 +44,15 @@ If it worked properly, you should be able to see it in the **Agents** screen fro
 
 # Wazuh Agent
 
+Wazuh is a fork of OSSEC, so the root directory for the Wazzuh agent is ```/var/ossec```
+
+![image](https://github.com/user-attachments/assets/21642693-d2a4-4898-b5dd-e913cbeb525c)
+
+We can view its configuration at ```/var/ossec/etc/ossec.conf```
+
+![image](https://github.com/user-attachments/assets/0445b896-b5bc-4ed8-97ff-e6f50d083527)
+
+And we can view the logs manually at ```/var/ossec/logs/ossec.log```
+
+![image](https://github.com/user-attachments/assets/3d0be820-2f5c-4e16-b630-bf3011249902)
+

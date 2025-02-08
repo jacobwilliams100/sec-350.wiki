@@ -244,3 +244,13 @@ do:
 
 # Deliverable 7.  export the firewall configurations at the end of week 3 for fw-mgmt and fw1.  The following command line will provide the most usable format.  Provide screenshots or links to your firewall configurations in github.
 
+### fw1
+
+![image](https://github.com/user-attachments/assets/b0fce82a-3a3b-4a63-9921-f9f898553b34)
+
+![image](https://github.com/user-attachments/assets/9c1c114f-18ff-4e0e-b0fb-08f6e0d69b7d)
+
+### fw-mgmt
+
+![image](https://github.com/user-attachments/assets/c7a1cca0-3eff-46d9-bca7-8e5998a9bb8b)
+

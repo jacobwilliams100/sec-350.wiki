@@ -254,3 +254,6 @@ do:
 
 ![image](https://github.com/user-attachments/assets/c7a1cca0-3eff-46d9-bca7-8e5998a9bb8b)
 
+# Reflection
+
+This part was a bit laborious with all the VyOS configurations and manually configuring netplan (normally I use NMTUI but that isn't on ubuntu server by default). However, I did not encounter and significant difficulties with any part. The one thing I am curious about is increasing the screen size/resolution on CENTOS because the limited view size made it difficult to display the VyOS config for deliverable 7.

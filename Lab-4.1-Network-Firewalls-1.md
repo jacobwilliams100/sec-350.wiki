@@ -17,3 +17,66 @@ wks01 can browse wazuh
 web01 can ping wazuh
 
 ![{95A6AA46-B944-4C50-A776-6066D1FA4DB3}](https://github.com/user-attachments/assets/8045ee90-3db4-404e-b8f3-0b953ae48704)
+
+# Task 1: Configuring fw01
+
+Start by creating and linking firewall zones to interfaces
+
+```configure```
+
+```set zone-policy zone WAN interface eth0```
+
+```set zone-policy zone DMZ interface eth1```
+
+```set zone-policy zone LAN interface eth2```
+
+```commit``` 
+
+```save```
+
+![image](https://github.com/user-attachments/assets/c9651aec-f243-4eac-a23f-fe3d1a13447f)
+
+## Creating default drop and log rules across fw01
+
+### Step 1: WAN and DMZ firewalls
+
+Run these commands to create firewalls between DMZ and WAN with log creation.
+
+```set firewall name WAN-to-DMZ default-action drop```
+
+```set firewall name DMZ-to-WAN default-action drop```
+
+```set firewall name WAN-to-DMZ enable-default-log```
+
+```set firewall name DMZ-to-WAN enable-default-log```
+
+```commit```
+
+```save```
+
+![image](https://github.com/user-attachments/assets/7d35228a-fa72-47e2-ae99-97872dba565c)
+
+Then run these commands to assign firewalls to the zones:
+
+```set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN```
+
+```set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ```
+ 
+```commit```
+
+```save```
+
+![image](https://github.com/user-attachments/assets/0f7b2ae5-b339-4af4-a121-de0496ec7061)
+
+rw01 should now be **unable** to ping web01!
+
+![image](https://github.com/user-attachments/assets/b745975d-b666-4548-a402-ba7cc994dd85)
+
+On fw01, monitor your firewall logs with the following command:
+
+```exit``` (if you are still in config mode)
+
+```tail -f /var/log/messages | grep WAN```
+
+Then try the connection again, and it should generate a failed message like this:
+

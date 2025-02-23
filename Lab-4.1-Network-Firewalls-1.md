@@ -78,5 +78,8 @@ On fw01, monitor your firewall logs with the following command:
 
 ```tail -f /var/log/messages | grep WAN```
 
-Then try the connection again, and it should generate a failed message like this:
+Then try the test ping from rw01 again, and it should generate a failed message like this:
 
+### Deliverable 1:  Provide a screenshot showing a [WAN-TO-DMZ-default-D] log entry
+
+![image](https://github.com/user-attachments/assets/495d0ac1-ee9d-4de5-b8b2-883dedc10213)

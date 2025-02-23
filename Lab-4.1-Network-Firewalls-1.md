@@ -181,3 +181,13 @@ We will implement the following firewall rule to allow 1514, 1515 TCP through th
 
 ```commit``` and ```save```
 
+![image](https://github.com/user-attachments/assets/bd7693d0-1013-4a0f-a71f-b536441845ea)
+
+![image](https://github.com/user-attachments/assets/c1b5bef9-bc09-4f4c-bd4a-e5a6e01a7847)
+
+### Deliverable 4.  Provide a screenshot of your new LAN-to-DMZ rule 1 that allows established connections back through the LAN-to-DMZ firewall.
+
+![image](https://github.com/user-attachments/assets/c16b4ef0-440e-479b-8384-d723719aae7d)
+
+### Step 8: Configure LAN-TO-WAN Firewall
+

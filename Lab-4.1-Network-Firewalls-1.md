@@ -83,3 +83,74 @@ Then try the test ping from rw01 again, and it should generate a failed message 
 ### Deliverable 1:  Provide a screenshot showing a [WAN-TO-DMZ-default-D] log entry
 
 ![image](https://github.com/user-attachments/assets/495d0ac1-ee9d-4de5-b8b2-883dedc10213)
+
+
+### Step 2: Allow http inbound
+
+We will be modifying rule 10 to allow HTTP traffic from WAN to DMZ.
+
+Do these commands:
+
+```configure```
+
+```set firewall name WAN-to-DMZ rule 10 action 'accept'```
+
+```set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"```
+
+```set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'```
+
+```set firewall name WAN-to-DMZ rule 10 destination port 80```
+
+```set firewall name WAN-to-DMZ rule 10 protocol tcp```
+
+```commit```
+
+```save```
+
+![image](https://github.com/user-attachments/assets/a2937505-ff15-40c1-a287-fd3071bd2ad3)
+
+![image](https://github.com/user-attachments/assets/50b09ed8-6fac-4248-b48d-0fc30543792a)
+
+However, the connection will still fail. This is because we need to open the return route as well.
+
+![image](https://github.com/user-attachments/assets/5b3ac760-bd98-4663-bfbf-2d0cc1de32cb)
+
+![image](https://github.com/user-attachments/assets/a600854a-0d42-49c1-8408-d4b5012fec6a)
+
+To do this, we will establish a new rule 1 to allow the return traffic. Do:
+
+```configure```
+
+```set firewall name DMZ-to-WAN rule 1 action accept```
+
+```set firewall name DMZ-to-WAN rule 1 state establish 'enable'```
+
+```commit```
+
+```save```
+
+![image](https://github.com/user-attachments/assets/6a7d2dff-7556-4f4a-9ecd-1a68e3420378)
+
+### Deliverable 2:  Take a screenshot similar to the one below that shows a failed wget or curl (1) followed by a successful connection to your web server.  Make sure you've deleted the default welcome.conf file, you've restarted httpd and have added a simple index.html banner as shown in 
+
+![image](https://github.com/user-attachments/assets/56dae021-1e01-4c1a-b525-a5cece741ca2)
+
+### Step 4: DMZ and LAN Traffic Firewalls
+
+We will also create default firewalls for LAN and DMZ and link them to zone policies.
+
+We will set up the firewalls with:
+
+```set firewall name LAN-to-DMZ default-action drop```
+
+```set firewall name LAN-to-DMZ enable-default-log```
+
+```set firewall name DMZ-to-LAN default-action drop```
+
+```set firewall name DMZ-to-LAN enable-default-log```
+
+Then the zones with:
+
+```set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN```
+
+```set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ```

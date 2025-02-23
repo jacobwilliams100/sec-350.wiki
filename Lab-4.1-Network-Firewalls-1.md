@@ -341,3 +341,27 @@ Create a MGMT-TO-LAN firewall that:
 
 To do this, we do:
 
+```set firewall name MGMT-to-LAN default-action drop```
+
+```set firewall name MGMT-to-LAN enable-default-log```
+
+```set firewall name MGMT-to-LAN rule 1 action accept```
+
+```set firewall name MGMT-to-LAN rule 1 state established enable```
+
+```set firewall name MGMT-to-LAN rule 10 action accept```
+
+```set firewall name MGMT-to-LAN rule 10 destination address 172.16.150.0/24```
+
+```set firewall name MGMT-to-LAN rule 20 action accept```
+
+```set firewall name MGMT-to-LAN rule 20 destination address 172.16.50.0/29```
+
+```set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN```
+
+```commit```
+
+```save```
+
+### Deliverable 8.  Provide a screenshot similar to the one below
+

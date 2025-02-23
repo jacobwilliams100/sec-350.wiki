@@ -171,7 +171,7 @@ We will implement the following firewall rule to allow 1514, 1515 TCP through th
 
 ```set firewall name DMZ-to-LAN rule 10 action accept```
 
-```set firewall name DMZ-to-LAN rule 10 description "wazuh agent communications with wazuh server"
+```set firewall name DMZ-to-LAN rule 10 description "wazuh agent communications with wazuh server"```
 
 ```set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10```
 

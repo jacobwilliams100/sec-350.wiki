@@ -123,7 +123,7 @@ To do this, we will establish a new rule 1 to allow the return traffic. Do:
 
 ```set firewall name DMZ-to-WAN rule 1 action accept```
 
-```set firewall name DMZ-to-WAN rule 1 state establish 'enable'```
+```set firewall name DMZ-to-WAN rule 1 state established enable```
 
 ```commit```
 
@@ -187,7 +187,96 @@ We will implement the following firewall rule to allow 1514, 1515 TCP through th
 
 ### Deliverable 4.  Provide a screenshot of your new LAN-to-DMZ rule 1 that allows established connections back through the LAN-to-DMZ firewall.
 
-![image](https://github.com/user-attachments/assets/c16b4ef0-440e-479b-8384-d723719aae7d)
+![image](https://github.com/user-attachments/assets/ac7f0053-7494-489e-8373-3e0c7ac570c9)
 
 ### Step 8: Configure LAN-TO-WAN Firewall
+
+We need to allow clients from LAN to initiate any connection to WAN. To do this, we will create a new firewall rule and associated zone policy.
+
+Do:
+
+```set firewall name LAN-to-WAN name LAN-to-WAN default-action drop```
+
+```set firewall name LAN-to-WAN enable-default-log```
+
+```set firewall name LAN-to-WAN rule 1 action accept```
+
+```set zone-policy zone WAN from LAN firewall name LAN-to-WAN```
+
+Don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/adf77b13-5f99-43a7-918d-2cafe75c7d57)
+
+### Step 9: Configure WAN-TO-LAN Firewall
+
+Create the WAN-TO-LAN firewall, link it to the appropriate zones and allow established connections back from WAN to LAN. Do:
+
+```set firewall name WAN-to-LAN default-action drop```
+
+```set firewall name WAN-to-LAN enable-default-log```
+
+```set firewall name WAN-to-LAN rule 10 state established enable```
+
+```set firewall name WAN-to-LAN rule 10 action accept```
+
+```set firewall name WAN-to-LAN rule 10 state related enable```
+
+```set zone-policy zone LAN from WAN firewall name WAN-to-LAN```
+
+...and don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/52dc2bab-286c-46b6-a11e-f63f6fac9dbd)
+
+![image](https://github.com/user-attachments/assets/6977d2eb-7771-4423-9cb1-a0e8cbe1478f)
+
+### Deliverable 5:  Submit a screenshot showing a LAN-TO-WAN browsing session between wks01 and champlain.edu
+
+![image](https://github.com/user-attachments/assets/51a43cab-6f2c-4c55-b4c3-91e5468eac87)
+
+### Step 10: Configure LAN to DMZ Firewall
+
+Now we need to create a firewall to allow the approriate traffic between LAN and DMZ: port 80 (web)from LAN to web01 and port 22 from MGMT01 to the DMZ
+
+Do:
+
+```set firewall name LAN-to-DMZ rule 10 action accept```
+
+```set firewall name LAN-to-DMZ rule 10 source address 172.16.150.0/24```
+
+```set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3```
+
+```set firewall name LAN-to-DMZ rule 10 protocol tcp```
+
+```set firewall name LAN-to-DMZ rule 10 destination port 80```
+
+```set firewall name LAN-to-DMZ rule 20 action accept```
+
+```set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10```
+
+```set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.0/29```
+
+```set firewall name LAN-to-DMZ rule 20 destination port 22```
+
+```set firewall name LAN-to-DMZ rule 20 protocol tcp```
+
+```set firewall name DMZ-to-LAN rule 1 action accept```
+
+```set firewall name DMZ-to-LAN rule 1 state established enable```
+
+```set firewall name DMZ-to-LAN rule 1 state related enable```
+
+Don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/95bb7174-8803-40a0-8e8b-25a0fa9ed18d)
+
+![image](https://github.com/user-attachments/assets/2599e0b7-5717-426e-8369-9357f87fa4d4)
+
+
+### Deliverable 6:  Screenshot showing web session between wks01 and web01.
+
+![image](https://github.com/user-attachments/assets/c77cff7e-7d65-4702-96ec-c0bcebe0a56a)
+
+### Deliverable 7.  ssh into web01 from using the username testwazuhafterfirewall.  Attempt this until the session is closed by web01. Provide a screenshot similar to the one below that shows a related security event in wazuh, after fw1 was configured.
+
+![image](https://github.com/user-attachments/assets/a5bfbae4-97f9-4da0-9ce5-62a6a891e4b0)
 

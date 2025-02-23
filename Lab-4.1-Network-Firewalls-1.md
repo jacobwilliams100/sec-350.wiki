@@ -154,3 +154,30 @@ Then the zones with:
 ```set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN```
 
 ```set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ```
+
+Don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/5b34bf27-fb6a-4d85-b56e-7ea47027f5af)
+
+![image](https://github.com/user-attachments/assets/38f1899b-293c-4c33-b24c-9d5b9c4cefe9)
+
+### Deliverable 3:  Provide a screenshot similar to the one above of /var/log/messages on fw01 that shows a drop message like the one below, make sure you select the message that indicated PROTO=TCP and DPT=1514 or 1515
+
+![image](https://github.com/user-attachments/assets/6ea69be9-1ccc-4fc9-8696-72d52bbb0b6d)
+
+### Step 6: Allow Wazuh agent communications
+
+We will implement the following firewall rule to allow 1514, 1515 TCP through the DMZ-to-LAN firewall:
+
+```set firewall name DMZ-to-LAN rule 10 action accept```
+
+```set firewall name DMZ-to-LAN rule 10 description "wazuh agent communications with wazuh server"
+
+```set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10```
+
+```set firewall name DMZ-to-LAN rule 10 destination port 1514,1515```
+
+```set firewall name DMZ-to-LAN rule 10 protocol tcp```
+
+```commit``` and ```save```
+

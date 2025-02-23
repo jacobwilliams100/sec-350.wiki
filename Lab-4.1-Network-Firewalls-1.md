@@ -298,5 +298,46 @@ Create a LAN-to-MGMT firewall that:
 
 To do this, we do:
 
+```configure```
+
+```set zone-policy zone LAN interface eth0```
+
+```set zone-policy zone MGMT interface eth1```
+
+```set firewall name LAN-to-MGMT default-action drop```
+
+```set firewall name LAN-to-MGMT enable-default-log```
+
+```set firewall name LAN-to-MGMT rule 1 action accept```
+
+```set firewall name LAN-to-MGMT rule 1 state established enable```
+
+```set firewall name LAN-to-MGMT rule 10 action accept```
+
+```set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10```
+
+```set firewall name LAN-to-MGMT rule 10 destination port 1514,1515```
+
+```set firewall name LAN-to-MGMT rule 10 protocol tcp```
+
+```set firewall name LAN-to-MGMT rule 20 action accept```
+
+```set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10```
+
+```set firewall name LAN-to-MGMT rule 20 destination port 443```
+
+```set firewall name LAN-to-MGMT rule 20 protocol tcp```
+
+```set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT```
+
+Don't forget to ```commit``` and ```save```
+
 ### MGMT-to-LAN
+
+Create a MGMT-TO-LAN firewall that:
+* Allows MGMT to initiate any connection to the LAN
+* Allows MGMT to initiate any connection to the DMZ
+* Allows established traffic back again
+
+To do this, we do:
 

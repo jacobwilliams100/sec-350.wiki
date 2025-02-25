@@ -393,3 +393,15 @@ Then after all this, don't forget to ```commit``` and ```save```
 
 This lab was by far the most challenging yet. The zones were somewhat unintuitive and I had a hard time understanding them at first until I read some documentation and watched some videos. I still greatly prefer using GUI firewalls such as pfSense because in my opinion, they are easier to troubleshoot. But I understand that sometimes, the CLI is all you have. Eventually, I figured everything out. The biggest challenge by far was that I could not figure out why mgmt02 on MGMT could not access the web server web01 on DMZ. I spent hours pouring over my configurations, searching the web, even redoing my configs from the last snapshot. Eventually, I figured out that I needed to add one more rule to fw-mgmt to allow HTTP traffic from the MGMT network. The current configuration only allowed HTTP traffic from the LAN network. After I added an extra rule for this, everything worked as expected.
 
+# Firewall Configurations:
+
+I am currently dealing with an internet issue on my environment that is out of my control, so I cannot export the configuration textfile at the moment. For now, here are screenshots.
+
+## fw-mgmt
+
+![image](https://github.com/user-attachments/assets/694a4245-36c9-4dec-b24d-935becd1d7fb)
+
+![image](https://github.com/user-attachments/assets/19d834be-a3f7-4c7e-bebb-3fd6cf213811)
+
+
+## fw01

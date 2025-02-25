@@ -403,5 +403,11 @@ I am currently dealing with an internet issue on my environment that is out of m
 
 ![image](https://github.com/user-attachments/assets/19d834be-a3f7-4c7e-bebb-3fd6cf213811)
 
+![image](https://github.com/user-attachments/assets/8be8058b-3e1f-48ef-98bd-1ae8b38b4d12)
+
+![image](https://github.com/user-attachments/assets/5a295bfa-d2d1-4c8e-8026-23991d9f0fc4)
 
 ## fw01
+
+![image](https://github.com/user-attachments/assets/cb0b6c83-2e36-46af-8b5d-38ae29d7ed97)
+

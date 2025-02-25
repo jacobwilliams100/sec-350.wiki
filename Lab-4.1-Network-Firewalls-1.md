@@ -301,4 +301,90 @@ Create a MGMT-TO-LAN firewall that:
 *Allows MGMT to initiate any connection to the DMZ
 *Allows established traffic back again
 
-To do this, we need to 
+To do this, we need to create one more firewall rule to fw01 to allow DMZ network hosts to access the DMZ network. The simplest way to implement this is to just tack it on to **LAN-to-DMZ** because MGMT is logically part of LAN, at least according to fw01.
+
+```configure```
+
+```set firewall name LAN-to-DMZ rule 11 action accept```
+
+```set firewall name LAN-to-DMZ rule 11 protocol tcp```
+
+```set firewall name LAN-to-DMZ rule 11 destination address 172.16.50.3```
+
+```set firewall name LAN-to-DMZ rule 11 destination port 80```
+
+```set firewall name LAN-to-DMZ rule 11 source address 172.16.200.0/28```
+
+```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/2c6e2f2b-11ce-42ce-87e2-bbd5acde7147)
+
+Now, we can begin on fw-mgmt in earnest. To create the LAN-to-MGMT firewall, do:
+
+```set zone-policy zone LAN interface eth0```
+
+```set zone-policy zone MGMT interface eth1```
+
+```set firewall name LAN-to-MGMT rule 10 action accept```
+
+```set firewall name LAN-to-MGMT rule 10 state established enable```
+
+```set firewall name LAN-to-MGMT rule 20 action accept```
+
+```set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10```
+
+```set firewall name LAN-to-MGMT rule 20 destination port 1514,1515```
+
+```set firewall name LAN-to-MGMT rule 20 protocol tcp```
+
+```set firewall name LAN-to-MGMT rule 30 action accept```
+
+```set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.10```
+
+```set firewall name LAN-to-MGMT rule 30 destination port 443```
+
+```set firewall name LAN-to-MGMT rule 30 protocol tcp```
+
+```set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT```
+
+Then for MGMT-to-LAN, do:
+
+```set firewall name MGMT-to-LAN default-action drop```
+
+```set firewall name MGMT-to-LAN enable-default-log```
+
+```set firewall name MGMT-to-LAN rule 10 action accept```
+
+```set firewall name MGMT-to-LAN rule 10 established enable```
+
+```set firewall name MGMT-to-LAN rule 20 action accept```
+
+```set firewall name MGMT-to-LAN rule 20 destination address 172.16.150.0/24```
+
+```set firewall name MGMT-to-LAN rule 30 action accept```
+
+```set firewall name MGMT-to-LAN rule 30 destination address 172.16.50.0/29```
+
+```set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN```
+
+Then after all this, don't forget to ```commit``` and ```save```
+
+### Deliverable 8.  Provide a screenshot similar to the one below
+
+![image](https://github.com/user-attachments/assets/1f6ef526-ef99-4c6d-8485-53c8dc17383e)
+
+### Deliverable 10.  Provide the output of: show firewall name LAN-TO-MGMT
+
+![image](https://github.com/user-attachments/assets/d06324e1-6d9e-4a2c-82af-f58c69af4c5e)
+
+### Deliverable 11.  Provide the output of: show firewall name MGMT-TO-LAN
+
+![image](https://github.com/user-attachments/assets/da6afed7-9e30-459f-9c8c-cbf4469914be)
+
+### Deliverable 12.  From mgmt01, Run an ssh test on web01 with a tag that indicates that this is a test of fw-mgmt.  Take a screenshot of the resulting log within wazuh.
+
+![image](https://github.com/user-attachments/assets/3ce4993d-ecab-434f-a075-aaefb9ec2153)
+
+# Reflection:
+
+This lab was by far the most challenging yet. The zones were somewhat unintuitive and I had a hard time understanding them at first until I read some documentation and watched some videos. I still greatly prefer using GUI firewalls such as pfSense because in my opinion, they are easier to troubleshoot. But I understand that sometimes, the CLI is all you have. Eventually, I figured everything out. The biggest challenge by far was that I could not figure out why mgmt02 on MGMT could not access the web server web01 on DMZ. I spent hours pouring over my configurations, searching the web, even redoing my configs from the last snapshot. Eventually, I figured out that I needed to add one more rule to fw-mgmt to allow HTTP traffic from the MGMT network. The current configuration only allowed HTTP traffic from the LAN network. After I added an extra rule for this, everything worked as expected.

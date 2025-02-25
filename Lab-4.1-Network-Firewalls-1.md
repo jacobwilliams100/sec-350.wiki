@@ -375,6 +375,8 @@ Then after all this, don't forget to ```commit``` and ```save```
 
 ### Deliverable 9.  Provide the output of: show zone on fw-mgmt
 
+![image](https://github.com/user-attachments/assets/73078b71-ed1d-46a3-bd95-e1462ac53809)
+
 ### Deliverable 10.  Provide the output of: show firewall name LAN-TO-MGMT
 
 ![image](https://github.com/user-attachments/assets/d06324e1-6d9e-4a2c-82af-f58c69af4c5e)

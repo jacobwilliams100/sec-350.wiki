@@ -282,7 +282,7 @@ Don't forget to ```commit``` and ```save```
 
 ![image](https://github.com/user-attachments/assets/2ceb4ca8-0de0-4fc1-bef3-5db7ef489397)
 
-##Task 2: Configuring fw-mgmt
+## Task 2: Configuring fw-mgmt
 
 Now that we know the basics, we will configure zones on fw-mgmt:
 
@@ -372,6 +372,8 @@ Then after all this, don't forget to ```commit``` and ```save```
 ### Deliverable 8.  Provide a screenshot similar to the one below
 
 ![image](https://github.com/user-attachments/assets/1f6ef526-ef99-4c6d-8485-53c8dc17383e)
+
+### Deliverable 9.  Provide the output of: show zone on fw-mgmt
 
 ### Deliverable 10.  Provide the output of: show firewall name LAN-TO-MGMT
 

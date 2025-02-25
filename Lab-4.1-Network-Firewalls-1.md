@@ -281,3 +281,24 @@ Don't forget to ```commit``` and ```save```
 ![image](https://github.com/user-attachments/assets/a5bfbae4-97f9-4da0-9ce5-62a6a891e4b0)
 
 ![image](https://github.com/user-attachments/assets/2ceb4ca8-0de0-4fc1-bef3-5db7ef489397)
+
+##Task 2: Configuring fw-mgmt
+
+Now that we know the basics, we will configure zones on fw-mgmt:
+
+LAN-to-MGMT:
+
+Create a LAN-to-MGMT firewall that:
+*Allows 1514,1515/tcp from LAN to wazuh
+*Allows 443/tcp from mgmt01 on LAN to wazuh
+*Allows 22/tcp from mgmt01 on LAN to wazuh
+*Allows established traffic back through the related firewall
+
+MGMT-to-LAN:
+
+Create a MGMT-TO-LAN firewall that:
+*Allows MGMT to initiate any connection to the LAN
+*Allows MGMT to initiate any connection to the DMZ
+*Allows established traffic back again
+
+To do this, we need to 

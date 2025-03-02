@@ -109,5 +109,12 @@ Or copy paste the contents to ```/var/www/html/shell.php```
 
 ![image](https://github.com/user-attachments/assets/c9aace7e-f4d9-4a56-93d5-01cc2b577a33)
 
+## Deliverable 5.  Find the error or warning associated with Deliverable 4 in the apache error_log.  Provide a screenshot.
 
-## 
+![image](https://github.com/user-attachments/assets/3ecb8bfd-c522-4e26-b92a-b33e410ce8ad)
+
+## Deliverable 6.  Find the same alert in wazuh, provide a screenshot similar to the one below.  You will see two types of events. 404 events directly from the apache logs but you should see some modsecurity events as well.
+
+![image](https://github.com/user-attachments/assets/47f53874-b0a2-41c2-b9cf-ca50c4e3634e)
+
+![image](https://github.com/user-attachments/assets/b410d9dc-60d9-46ae-bfc5-411408ea04b6)

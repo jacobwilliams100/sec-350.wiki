@@ -118,3 +118,7 @@ Or copy paste the contents to ```/var/www/html/shell.php```
 ![image](https://github.com/user-attachments/assets/47f53874-b0a2-41c2-b9cf-ca50c4e3634e)
 
 ![image](https://github.com/user-attachments/assets/b410d9dc-60d9-46ae-bfc5-411408ea04b6)
+
+# Reflection
+
+This lab was relatively easy. The most difficult part was the firewall rules, but honestly I am getting used to them by now. The mod-security installation was painless, and it seemlessly integrated with Wazuh's log collection which I already established. Similarly, the web shell was easy to set up and test. The hardest part was finding out where the logs were stored, but that was not so hard either, it only took a quick web search. Overall, mod_security is a powerful tool, and with Wazuh integration, it gives an administrator an easy way to detect threats to their web servers.

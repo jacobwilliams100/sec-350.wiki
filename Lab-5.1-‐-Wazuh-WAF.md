@@ -91,7 +91,7 @@ NOTE: If Web01 returns the sample Apache page - create a custom index.html file 
 
 Download a php webshell to /var/www/html/shell.php on web01.  I used this [one](https://gist.github.com/joswr1ght/22f40787de19d80d110b37fb79ac3985) but you are welcome to try your own (see your Tech Journal from SEC-260).
 
-You can either download it directly from here:
+You can either download it directly from here (re-making the 999 rule):
 
 https://gist.github.com/joswr1ght/22f40787de19d80d110b37fb79ac3985
 
@@ -99,4 +99,15 @@ Or copy paste the contents to ```/var/www/html/shell.php```
 
 ![image](https://github.com/user-attachments/assets/13c53980-1e3b-4cff-ae76-f39a15203ce9)
 
+## Deliverable 3.  Use the php webshell to execute a command like ifconfig, hostname or whoami.  Provide a screenshot showing remote code execution like the one below.  You may need to be explicit about the path of the program you wish to run
 
+![image](https://github.com/user-attachments/assets/ba76e80a-1350-43c4-a392-f6b8eae2f8e4)
+
+## Deliverable 4. provide a screenshot that shows what happens when you attempt to run the following command within your webshell.
+
+```cat /etc/passwd```
+
+![image](https://github.com/user-attachments/assets/c9aace7e-f4d9-4a56-93d5-01cc2b577a33)
+
+
+## 

@@ -58,11 +58,45 @@ sudo yum install mod_security mod_security_crs php php-common php-opcache php-cl
 
 Now that it is installed, we have no use for this rule anymore. Back om **fw01** do:
 
-```delete firewall rule name WAN-to-DMZ rule 999 ```
+```delete firewall name DMZ-to-WAN rule 999 ```
 
 ```commit``` and ```save```
 
-![image](https://github.com/user-attachments/assets/d3ccf64a-cceb-4e23-8672-f455953f0a6c)
+![image](https://github.com/user-attachments/assets/0f56ae6d-0c0a-4c62-bbe5-7e425ea5da47)
 
 **web1** should no longer be able to reach the web
+
+![image](https://github.com/user-attachments/assets/45acab27-be8f-4f29-83ac-b361d0caafe7)
+
+## Deliverable 1.  Restart httpd on web01.  Provide two screenshots similar to the ones below that shows that the security2_module is loaded.
+
+![image](https://github.com/user-attachments/assets/f73a441a-f76f-4282-ab2f-2b49b0aaf63f)
+
+For the next one - you need to find the Apache (aka httpd) “error_log”
+
+![image](https://github.com/user-attachments/assets/9223210f-fd2d-4602-9ceb-f5093a10bd27)
+
+# Testing ModSecurity
+
+## Deliverable 2.  Provide a screenshot showing that you can get to web01 from rw01.  
+
+Make sure you show your are on rw01 (hostname).  Depending on the default rules, modsecurity may not allow you to browse by IP.  If this happens, figure out how to allow IP's in urls.
+
+NOTE: If Web01 returns the sample Apache page - create a custom index.html file in /var/www/html that has your name, SEC-350, and Web-01 identified.
+
+![image](https://github.com/user-attachments/assets/a39b32be-0e16-4b03-bfaf-84d5a44ea04d)
+
+
+# shell.php
+
+Download a php webshell to /var/www/html/shell.php on web01.  I used this [one](https://gist.github.com/joswr1ght/22f40787de19d80d110b37fb79ac3985) but you are welcome to try your own (see your Tech Journal from SEC-260).
+
+You can either download it directly from here:
+
+https://gist.github.com/joswr1ght/22f40787de19d80d110b37fb79ac3985
+
+Or copy paste the contents to ```/var/www/html/shell.php```
+
+![image](https://github.com/user-attachments/assets/13c53980-1e3b-4cff-ae76-f39a15203ce9)
+
 

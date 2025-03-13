@@ -71,21 +71,19 @@ Change its IP address to ```172.16.50.4/29``` and hostname to (easiest with ```s
 
 ### 1: Adjust the firewall rules from LAN-TO-DMZ  such that mgmt01 can ssh into any server on the DMZ.
 
-To do this, do:
+This should have been done in Lab 4.1, but in case it is missing, do:
 
-```set firewall name WAN-to-DMZ rule 20 action 'accept'```
+```set firewall name LAN-to-DMZ rule 20 action accept```
 
-```set firewall name WAN-to-DMZ rule 20 description 'SSH WAN to DMZ'```
+```set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10```
 
-```set firewall name WAN-to-DMZ rule 20 destination address 172.16.50.4```
+```set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.0/29```
 
-```set firewall name WAN-to-DMZ rule 20 destination port 22```
+```set firewall name LAN-to-DMZ rule 20 destination port 22```
 
-```set firewall name WAN-to-DMZ rule 20 protocol 'tcp'```
+```set firewall name LAN-to-DMZ rule 20 protocol tcp```
 
-```commit``` and ```save```
-
-![image](https://github.com/user-attachments/assets/ae7fca1d-0c46-4e2c-9900-afa69f136d4c)
+![image](https://github.com/user-attachments/assets/3d16d42a-311b-49f8-8049-7f85a68e2fdb)
 
 ### 2: Make sure that fw01 is only listening for SSH on the LAN interface (172.16.150.2) and not on all interfaces (0.0.0.0/0)
 
@@ -99,23 +97,7 @@ To do this, do:
 
 ```commit``` and ```save```
 
-![image](https://github.com/user-attachments/assets/bdd8e135-8b37-43b7-ac89-1c21c1c12a74)
-
-Lastly, do this to enable SSH WAN->jump:
-
-```set nat destination rule 20 destination port 22```
-
-```set nat destination rule 20 inbound-interface eth0```
-
-```set nat destination rule 20 protocol tcp```
-
-```set nat destination rule 20 translation address 172.16.50.4```
-
-```set nat destination rule 20 translation port 22```
-
-```set nat destination rule 20 description WAN->jump```
-
-```commit``` and ```save```
+![image](https://github.com/user-attachments/assets/c44cc1a7-ac1a-446f-a96b-144df8b5fbc4)
 
 ![image](https://github.com/user-attachments/assets/c8b07f00-4e71-492f-ba15-d2f12e73c4d0)
 

@@ -99,8 +99,6 @@ To do this, do:
 
 ![image](https://github.com/user-attachments/assets/c44cc1a7-ac1a-446f-a96b-144df8b5fbc4)
 
-![image](https://github.com/user-attachments/assets/c8b07f00-4e71-492f-ba15-d2f12e73c4d0)
-
 # Key Generation on rw01
 
 On rw01, create a dedicated keypair that will only be used for ssh access to jump. make sure to name the keypair something other than the default and add a comment indicating its purpose.  Make sure to add a passphrase when prompted.
@@ -109,9 +107,36 @@ To do this, do:
 
 ```ssh-keygen -t rsa -C "keyname"```
 
-![image](https://github.com/user-attachments/assets/38965a37-b453-40fc-b664-717dfe258b41)
+![image](https://github.com/user-attachments/assets/d49130f1-7716-4124-8aa7-36a8d68217df)
 
 # Passwordless User on jump
 
 Figure out how to create a passwordless user called yourname-jump on jump.  Figure out how to copy over the public component of the jump keypair you just created on rw01 to new users .ssh/authorized_keys file.  Make sure to document this in your tech journal.  This will require some research and likely a lot of troubleshooting to make happen.
 
+To create the passwordless user, I did:
+
+```sudo adduser -m jake-jump```
+
+```sudo mkdir -p /home/jake-jump/.ssh```
+
+![image](https://github.com/user-attachments/assets/232bddf8-7472-4100-bbab-eda075a2eb5e)
+
+Then to move the public key over using scp I created a temporary rule on fw01 to move the key from rw01 to jump:
+
+```set firewall name DMZ-to-WAN rule 500 action accept```
+
+```set firewall name DMZ-to-WAN rule 500 source address 172.16.50.4```
+
+then ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/af297714-97ab-4456-a120-588c24beb295)
+
+On jump, you should now be able to import the key via:
+
+```sudo scp champuser@10.0.17.x:/home/champuser/.ssh/id_rsa.pub /home/jake-jump/.ssh```
+
+![image](https://github.com/user-attachments/assets/8b75d06e-23e5-46fe-86b4-becf43c30216)
+
+![image](https://github.com/user-attachments/assets/21f0044f-c3cf-4aa7-a41a-ea6baf5a52a7)
+
+Now we can delete rule 500 since we no longer need it. Do:

@@ -133,10 +133,15 @@ then ```commit``` and ```save```
 
 On jump, you should now be able to import the key via:
 
-```sudo scp champuser@10.0.17.x:/home/champuser/.ssh/id_rsa.pub /home/jake-jump/.ssh```
+```sudo scp champuser@10.0.17.x:/home/champuser/.ssh/id_rsa.pub /home/jake-jump/.ssh/authorized_keys```
 
 ![image](https://github.com/user-attachments/assets/8b75d06e-23e5-46fe-86b4-becf43c30216)
 
 ![image](https://github.com/user-attachments/assets/21f0044f-c3cf-4aa7-a41a-ea6baf5a52a7)
 
 Now we can delete rule 500 since we no longer need it. Do:
+
+```delete firewall name DMZ-to-WAN rule 500```
+
+```commmit``` and ```save```
+

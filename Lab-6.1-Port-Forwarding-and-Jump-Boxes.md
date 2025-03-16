@@ -217,3 +217,14 @@ In this case, I still had the ```jake``` sudo user from the previous lab, so tha
 
 Deliverable 5.  Figure out how to install the wazuh agent on jump.  Note, you can pull the deb package down to mgmt01, scp it to jump and then execute the installation command against the agent installation package.  In this way, you don't have to open up the DMZ-to-WAN firewall.  Provide a screenshot showing the successful registration of your jump server's agent.
 
+Instead, I decided to download the package directly to RW01 and SCP it over to the jump box.
+
+![image](https://github.com/user-attachments/assets/9e1f85ef-88d1-4722-8fc6-bca299f36230)
+
+Then I got the instructions from the Wazuh webclient and ran them
+
+![image](https://github.com/user-attachments/assets/af7be466-d486-4e3d-bf3f-c2c6707f82ce)
+
+With some slight adaptations, these commands worked, except I needed to use rpm instead of yum due to lack of internet connection.
+
+![image](https://github.com/user-attachments/assets/f7ffa928-bb60-485b-b8c9-8b6c24200812)

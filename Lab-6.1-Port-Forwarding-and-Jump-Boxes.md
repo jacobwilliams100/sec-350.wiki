@@ -135,13 +135,85 @@ On jump, you should now be able to import the key via:
 
 ```sudo scp champuser@10.0.17.x:/home/champuser/.ssh/id_rsa.pub /home/jake-jump/.ssh/authorized_keys```
 
-![image](https://github.com/user-attachments/assets/8b75d06e-23e5-46fe-86b4-becf43c30216)
-
-![image](https://github.com/user-attachments/assets/21f0044f-c3cf-4aa7-a41a-ea6baf5a52a7)
-
 Now we can delete rule 500 since we no longer need it. Do:
 
 ```delete firewall name DMZ-to-WAN rule 500```
 
 ```commmit``` and ```save```
+
+To finish setting up the passwordless SSH, we need to do a couple more things:
+
+Set the permissions for the key with:
+
+```chmod 600 /home/jake-jump/.ssh/authorized_keys```
+
+```chmod 700 /home/jake-jump/.ssh```
+
+```sudo chown -R jake-jump:jake-jump /home/jake-jump/.ssh```
+
+Then enable public key authentication by modifying sshd_config:
+
+do ```vi /etc/ssh/sshd_config```
+
+and Uncomment the line that says "PubkeyAuthentication yes"
+
+![image](https://github.com/user-attachments/assets/22129700-7a07-4e58-b9cb-e8bb532b631e)
+
+Lastly, restart the sshd service with ```systemctl restart sshd```
+
+# Port Forward TCP/22 -> Jump
+
+Create a port forward for tcp/22 on the firewall and have it redirected to jump
+
+do these on fw01:
+
+```set nat destination rule 20 description "SSH->JUMP```
+
+```set nat destination rule 20 inbound-interface eth0```
+
+```set nat destination rule 20 destination port 22```
+
+```set nat destination rule 20 protocol tcp```
+
+```set nat destination rule 20 translation address 172.16.50.4```
+
+Don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/42aa5181-deb4-44d7-936d-1904dfe6dc66)
+
+Adjust WAN-TO-DMZ to allow SSH from WAN into jump
+
+to do this, do:
+
+```set firewall name WAN-to-DMZ rule 20 action accept```
+
+```set firewall name WAN-to-DMZ rule 20 description "SSH"```
+
+```set firewall name WAN-to-DMZ rule 20 destination address 172.16.50.4```
+
+```set firewall name WAN-to-DMZ rule 20 destination port 22```
+
+```set firewall name WAN-to-DMZ rule 20 protocol tcp```
+
+Don't forget to ```commit``` and ```save```
+
+![image](https://github.com/user-attachments/assets/77a5d5ce-4c7f-4ee9-a1c0-e615aedf845d)
+
+You should now be able to use the passwordless SSH login from RW01 to JUMP!
+
+## Deliverable 4.  Provide a screenshot similar to the one above that shows a passwordless login from rw01 to jump via tcp/22 directed to fw01's eth0 IP address.
+
+![image](https://github.com/user-attachments/assets/eb12cb77-d81e-4253-8b36-3b7a3be26688)
+
+# Create an account for the internal admin
+
+So the external user gets into jump using an ssh key, you will still want to manage jump via SSH from mgmt01.  Make sure you have a named administrative user so you can login as something other than champuser.  When you are done you should have a remote unprivileged passwordless user called yourname-jump, a privileged (sudo) user called yourname.  You can check your work with something like:
+
+![image](https://github.com/user-attachments/assets/b273fdea-1ed5-4d19-9c69-cc0fd54dd823)
+
+In this case, I still had the ```jake``` sudo user from the previous lab, so that will work for now.
+
+# Wazuh agent on Jump
+
+Deliverable 5.  Figure out how to install the wazuh agent on jump.  Note, you can pull the deb package down to mgmt01, scp it to jump and then execute the installation command against the agent installation package.  In this way, you don't have to open up the DMZ-to-WAN firewall.  Provide a screenshot showing the successful registration of your jump server's agent.
 

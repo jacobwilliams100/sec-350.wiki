@@ -215,7 +215,7 @@ In this case, I still had the ```jake``` sudo user from the previous lab, so tha
 
 # Wazuh agent on Jump
 
-Deliverable 5.  Figure out how to install the wazuh agent on jump.  Note, you can pull the deb package down to mgmt01, scp it to jump and then execute the installation command against the agent installation package.  In this way, you don't have to open up the DMZ-to-WAN firewall.  Provide a screenshot showing the successful registration of your jump server's agent.
+Figure out how to install the wazuh agent on jump.  Note, you can pull the deb package down to mgmt01, scp it to jump and then execute the installation command against the agent installation package.  In this way, you don't have to open up the DMZ-to-WAN firewall.  Provide a screenshot showing the successful registration of your jump server's agent.
 
 Instead, I decided to download the package directly to RW01 and SCP it over to the jump box.
 
@@ -228,3 +228,15 @@ Then I got the instructions from the Wazuh webclient and ran them
 With some slight adaptations, these commands worked, except I needed to use rpm instead of yum due to lack of internet connection.
 
 ![image](https://github.com/user-attachments/assets/f7ffa928-bb60-485b-b8c9-8b6c24200812)
+
+## Deliverable 5: Provide a screenshot showing the successful registration of your jump server's agent.
+
+![image](https://github.com/user-attachments/assets/dfc7871d-7d64-4ebd-9cc3-874f87d6ef0e)
+
+## Deliverable 6.  Tech Journal
+
+You are reading it.
+
+## Deliverable 7.  Reflection.  What gave you issues in the lab and how did you overcome them?  Note, this reflection can be either placed in your journal or can be submitted as part of the lab submission.
+
+This lab was actually the most challenging yet, aside from 4.1. When I was younger, I used to do very rudimentary port forwarding to host game servers to play with my friends. In this lab, I got to revisit the principle, and see how to use it to 

@@ -31,7 +31,7 @@ I will show you how to integrate OSQuery and Wazuh
 This assumes that:
 * The PC has Wazuh agent installed already and is connected to the Wazuh server
 * The PC is running CENTOS 7
-* The PC has osquery installed
+* The PC has OSQuery installed
 
 ## Setting up osquery.conf
 
@@ -65,7 +65,7 @@ In the Wazuh web dashboard, go to **Settings->Modules**
 
 ![image](https://github.com/user-attachments/assets/9a2a52af-ba81-4e4c-8ea7-1f408f0884a3)
 
-Scroll down and **enable** the **Osquery extension**
+Scroll down and **enable** the **OSQuery extension**
 
 ![image](https://github.com/user-attachments/assets/23f25300-9ecc-4f04-a60d-0016ff3b5488)
 
@@ -102,7 +102,7 @@ Once you have done this, click **Save**
 
 Clicking **Save** will automatically restart the OSQuery daemon and Wazuh Agent, remotely
 
-# Testing
+## Testing
 
 To see the OSQuery events, go to **Modules->Osquery**
 

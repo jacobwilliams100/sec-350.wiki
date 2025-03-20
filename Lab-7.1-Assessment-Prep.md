@@ -19,12 +19,15 @@ Unforuntately, I had to rebuild from scratch, because my fw01 VM was decommissio
 
 Set the Interfaces in this order: WAN, DMZ, LAN
 
-![image](https://github.com/user-attachments/assets/4ccbe0a7-abb5-4c87-8468-0437fdbb64a5)
+![image](https://github.com/user-attachments/assets/dd9682c2-e3ea-4dbd-9c96-5115b9ab352d)
 
 ### Interface and System setup:
 
 ```
-set interface ethernet eth0 address '10.0.17.110/24'
+configure
+set system host-name fw1-jake
+
+set interface ethernet eth0 address '10.0.17.127/24'
 set interface ethernet eth0 description 'WAN'
 set interface ethernet eth1 address '172.16.50.2/29'
 set interface ethernet eth1 description 'DMZ'

@@ -25,7 +25,6 @@ Set the Interfaces in this order: WAN, DMZ, LAN
 
 ```
 configure
-set system host-name fw1-jake
 
 set interface ethernet eth0 address '10.0.17.127/24'
 set interface ethernet eth0 description 'WAN'
@@ -34,5 +33,13 @@ set interface ethernet eth1 description 'DMZ'
 set interface ethernet eth2 address '172.16.150.2/24'
 set interface ethernet eth2 description 'LAN'
 
+set system host-name fw1-jake
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+set system name-server 10.0.17.2
 
+set protocols rip interface eth2
+set protocols rip network '172.16.50.0/29'
 ```
+
+## DNS
+

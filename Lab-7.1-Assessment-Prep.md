@@ -15,13 +15,13 @@ Unforuntately, I had to rebuild from scratch, because my fw01 VM was decommissio
 
 ## Deliverable 1.  Backup your current fw01 configuration github, provide a screenshot of the raw commands necessary to reconstitute your firewall.  Remember, there may be some adjustments in IP addresses and rules for your internal systems.
 
-### Before Power-On
+## Before Power-On
 
 Set the Interfaces in this order: WAN, DMZ, LAN
 
 ![image](https://github.com/user-attachments/assets/dd9682c2-e3ea-4dbd-9c96-5115b9ab352d)
 
-### Interface and System setup:
+## Interface and System setup:
 
 ```
 configure

@@ -113,3 +113,18 @@ set firewall name WAN-to-LAN rule 1 action 'accept'
 set firewall name WAN-to-LAN rule 1 state established 'enable'
 </pre>
 ```
+
+![image](https://github.com/user-attachments/assets/59c56e22-92cf-4982-a4dc-357982b72f17)
+
+![image](https://github.com/user-attachments/assets/4b4eede5-8b28-4b20-afd1-10078b09f1cc)
+
+## Deliverable 2.  Provide a screenshot of your new web server on jump or practice, you can navigate to it from mgmt01
+
+![image](https://github.com/user-attachments/assets/fb9e50f7-c829-43b5-84da-d98be6e86fce)
+
+![image](https://github.com/user-attachments/assets/77021c3c-027d-431a-92bf-0a4a9c0b3b1d)
+
+## Deliverable 3.  Practice this on either mgmt02 or wks01.  Figure out how to create a keypair using either powershell or PuTTY, transfer the public portion to one of your linux systems and demonstrate a passwordless login from windows to a linux system.
+
+![image](https://github.com/user-attachments/assets/87c24d0a-c4c8-43fd-8703-42e0fd43c681)
+

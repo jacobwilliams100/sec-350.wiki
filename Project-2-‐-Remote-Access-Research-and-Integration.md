@@ -1,0 +1,90 @@
+For this project, I decided to implement WireGuard as a VPN solution for the network.
+
+# Installing WireGuard on JUMP
+
+It was decided that **NGINX** would host the WireGuard VPN because it is essentially unused at this time. 
+
+To get it back online to download the software, a temporary firewall rule was created on edge02 to facilitate it.
+
+```set firewall name DMZ-to-WAN rule 500 action accept```
+```set firewall name DMZ-to-WAN rule 500 source address 172.16.50.3```
+
+![image](https://github.com/user-attachments/assets/6ee84602-69e5-4ffe-bda3-e2d0e1a7585f)
+
+Then wireguard can be installed with:
+
+```sudo apt update```
+
+and
+
+```sudo apt install wireguard```
+
+![image](https://github.com/user-attachments/assets/5349b807-d634-4e97-a822-93f20fdebafb)
+
+Then generate the server keys with:
+
+```cd /etc/wireguard```
+
+```umask 077```
+
+```wg genkey | tee privatekey | wg pubkey > publickey```
+
+Then create a server config file with ```sudo nano /etc/wireguard/wg0.conf``` and add these contents:
+
+```
+[Interface]
+Address = 10.200.200.1/24
+ListenPort = 51820
+PrivateKey = <contents of privatekey file>
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+# Client (traveler) config
+[Peer]
+PublicKey = <will add after generating on traveler>
+AllowedIPs = 10.200.200.2/32
+```
+
+![image](https://github.com/user-attachments/assets/1fcdb13e-28bc-4d9a-aabb-fbe5dffe3b01)
+
+Enable IP Forwarding:
+
+```sudo sysctl -w net.ipv4.ip_forward=1```
+
+```sudo echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf```
+
+# Configure Firewall Rules on edge01
+
+We must add a new rule to allow WireGuard traffic from Traveler to NGINX. Do:
+
+```
+set firewall name WAN-to-DMZ rule 100 action accept
+set firewall name WAN-to-DMZ rule 100 protocol udp
+set firewall name WAN-to-DMZ rule 100 destination port 51820
+set firewall name WAN-to-DMZ rule 100 destination address 172.16.50.3
+```
+
+![image](https://github.com/user-attachments/assets/9b2fdf65-ebdc-4abd-907b-8a916b1b92f1)
+
+# Configure Firewall Rules on FW-MGMT
+
+Additionally, we must add a new rule to FW-MGMT to allow traffic from NGINX to MGMT2. Do:
+
+```
+set firewall name DMZ-to-MGMT rule 100 action accept
+set firewall name DMZ-to-MGMT rule 100 protocol tcp
+set firewall name DMZ-to-MGMT rule 100 destination port 3389
+set firewall name DMZ-to-MGMT rule 100 destination address 172.16.200.11
+set firewall name DMZ-to-MGMT rule 100 source address 172.16.50.3
+```
+
+![image](https://github.com/user-attachments/assets/53b4ff10-e718-4b37-895d-1e85359298c5)
+
+# Install WireGuard on traveler
+
+Now, WireGuard must be installed on traveler. It may be downloaded from https://download.wireguard.com/windows-client/wireguard-installer.exe
+
+Once installed, **Add empty tunnel...**
+
+![image](https://github.com/user-attachments/assets/15b38d2c-9804-46bb-b209-e34a28681c88)
+

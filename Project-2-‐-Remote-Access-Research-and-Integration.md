@@ -7,6 +7,7 @@ It was decided that **NGINX** would host the WireGuard VPN because it is essenti
 To get it back online to download the software, a temporary firewall rule was created on edge02 to facilitate it.
 
 ```set firewall name DMZ-to-WAN rule 500 action accept```
+
 ```set firewall name DMZ-to-WAN rule 500 source address 172.16.50.3```
 
 ![image](https://github.com/user-attachments/assets/6ee84602-69e5-4ffe-bda3-e2d0e1a7585f)

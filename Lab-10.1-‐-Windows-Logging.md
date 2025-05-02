@@ -31,3 +31,7 @@ We can learn how to created Wazuh Agents on Windows by opening the web interface
 ![image](https://github.com/user-attachments/assets/0fc94e5d-1fa9-4b53-b653-287962db6b2c)
 
 Run these commands on **wks01** and **mgmt02** in **Elevated Powershell** to add Wazuh Agents
+
+![image](https://github.com/user-attachments/assets/b41f7ae3-6611-43ba-8632-93fefc195524)
+
+They should both appear in the dashboard like this.

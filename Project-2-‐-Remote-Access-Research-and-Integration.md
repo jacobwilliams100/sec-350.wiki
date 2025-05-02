@@ -53,6 +53,10 @@ Enable IP Forwarding:
 
 ```sudo echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf```
 
+Lastly, open port with:
+
+```sudo ufw allow 51820/udp```
+
 # Configure Firewall Rules on edge01
 
 We must add a new rule to allow WireGuard traffic from Traveler to NGINX. Do:
@@ -106,3 +110,5 @@ PersistentKeepalive = 25
 Fill the Public and Private Key slots with the ones  that come with the file, give it a name and save.
 
 ![image](https://github.com/user-attachments/assets/52b64426-eb5c-4bdf-9716-380bfcf7e4e1)
+
+# Connect and Test

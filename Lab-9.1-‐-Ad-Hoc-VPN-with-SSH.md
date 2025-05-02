@@ -16,62 +16,41 @@ On **edge02**  on DMZ-to-LAN we must open port 3389 to **172.16.150.3** (fw-mgmt
 
 ```set firewall name DMZ-to-LAN rule 5 description "RDP->LAN"```
 
-```set firewall name DMZ-to-LAN rule 5 destination address 172.16.150.3```
+```set firewall name DMZ-to-LAN rule 5 destination address 172.16.200.11```
 
-```set firewall name DMZ-to-LAN rule 5 destination port 3389```
+```set firewall name DMZ-to-LAN rule 5 destination port 3389,13389```
 
-```set firewall name DMZ-to-LAN rule 5 protocol tcp```
+```set firewall name DMZ-to-LAN rule 7 protocol tcp```
 
-![image](https://github.com/user-attachments/assets/d7e60d7b-c7cb-4c88-9cf8-6009b20db9bc)
-
-Then NAT must be adjusted to allow the traffic through. Do:
-
-```set nat destination rule 30 inbound-interface eth0```
-
-```set nat destination rule 30 translation address 172.16.150.3```
-
-```set nat destination rule 30 protocol tcp```
-
-```set nat destination rule 30 translation port 3389```
-
-```set nat destination rule 30 destination port 3389```
-
-![image](https://github.com/user-attachments/assets/e9dc416d-a3ad-4ba2-b885-4fef75085a5c)
+![image](https://github.com/user-attachments/assets/0723eae9-95c9-4292-a36c-7c33feed6245)
 
 Don't forget to ```commit``` and ```save``
 
 Similarly, we must open up LAN-to-MGMT on FW-MGMT. Do:
 
-```set firewall name LAN-to-MGMT rule 15 action accept```
+```set firewall name LAN-to-MGMT rule 4 action accept```
 
-```set firewall name LAN-to-MGMT rule 15 description "RDP->MGMT"```
+```set firewall name LAN-to-MGMT rule 4 description "RDP->MGMT"```
 
-```set firewall name LAN-to-MGMT rule 15 protocol tcp```
+```set firewall name LAN-to-MGMT rule 4 destination port 3389```
 
-```set firewall name LAN-to-MGMT rule 15 destination port 3389```
+```set firewall name LAN-to-MGMT rule 4 protocol tcp```
 
-```set firewall name LAN-to-MGMT rule 15 source address 172.16.150.0/24```
-
-```set firewall name LAN-to-MGMT rule 1 destination address 172.16.200.11```
-
-![image](https://github.com/user-attachments/assets/352673b4-3144-4515-85fc-7f6f567d7551)
-
-Then set up the NAT with:
-
-```set nat destination rule 10 inbound-interface eth0```
-
-```set nat destination rule 10 translation address 172.16.200.11```
-
-```set nat destination rule 10 protocol tcp```
-
-```set nat destination rule 10 translation port 3389```
-
-```set nat destination rule 10 destination port 3389```
-
-![image](https://github.com/user-attachments/assets/cc3d1021-9091-4278-a473-12dbc5a629ff)
-
-
-
-
+![image](https://github.com/user-attachments/assets/460a3a31-6aca-4aa1-84ca-dbeae17ad619)
 
 Don't forget to ```commit``` and ```save```
+
+Then on **traveler02**, open the tunnel with ```ssh -v -N -L 13389:172.16.200.11:3389 jake@10.0.17.127```
+
+Then open Remote Desktop Connection and connect to ```127.0.0.1:13389```
+
+![image](https://github.com/user-attachments/assets/252eabd9-3654-4062-9668-833ab5502ccd)
+
+Log in as the named account from earlier
+
+![image](https://github.com/user-attachments/assets/d337f553-084e-4963-8a67-7550b3a04c1e)
+
+Connection has opened
+
+![image](https://github.com/user-attachments/assets/2ced2aa8-4df5-4883-9295-7d56f92375d0)
+

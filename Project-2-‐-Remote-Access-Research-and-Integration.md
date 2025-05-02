@@ -83,7 +83,7 @@ set firewall name DMZ-to-MGMT rule 100 destination address 172.16.200.11
 set firewall name DMZ-to-MGMT rule 100 source address 172.16.50.3
 ```
 
-![image](https://github.com/user-attachments/assets/53b4ff10-e718-4b37-895d-1e85359298c5)
+![image](https://github.com/user-attachments/assets/6e0d1e8c-54fa-4efc-be5f-cfb1f3fc2d53)
 
 # Install WireGuard on traveler
 
@@ -114,7 +114,25 @@ Fill the Public and Private Key slots with the ones  that come with the file, gi
 
 # Connect and Test
 
+WireGuard appears to connect and transmit data to the correct endpoint and port, but does not receive anything back.
 
+![image](https://github.com/user-attachments/assets/67ec4c85-8a3a-4100-99e1-b829744c029b)
 
+Traveler seems to believe that it is on the VPN and is able to ping its own IP on the network, but not NGINX.
+
+![image](https://github.com/user-attachments/assets/90289b91-a89d-478e-9762-39d99395bea9)
+
+And RDP cannot initiate a connection to MGMT02.
+
+![image](https://github.com/user-attachments/assets/e05f20b2-4f2b-4205-8a4c-55fb7407b265)
 
 # Troubleshooting
+
+These the steps tried to resolve this issue:
+
+* Double-checking and re-writing the firewall rules and NAT rules.
+* Generating new keypairs to replace the old ones, and verified both sides had matching keys.
+* Disabling firewalls on NGINX and traveler.
+* Used tools such as PortQry to test network connectivity between NGINX and traveler.
+* Enabled WireGuard logging to try to see what was happening when Traveler connected.
+* 

@@ -88,3 +88,21 @@ Once installed, **Add empty tunnel...**
 
 ![image](https://github.com/user-attachments/assets/15b38d2c-9804-46bb-b209-e34a28681c88)
 
+And add the following text:
+
+```
+[Interface]
+PrivateKey = <generated private key>
+Address = 10.200.200.2/24
+DNS = 8.8.8.8
+
+[Peer]
+PublicKey = <nginx public key>
+Endpoint = 10.0.17.48:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25
+```
+
+Fill the Public and Private Key slots with the ones  that come with the file, give it a name and save.
+
+![image](https://github.com/user-attachments/assets/52b64426-eb5c-4bdf-9716-380bfcf7e4e1)

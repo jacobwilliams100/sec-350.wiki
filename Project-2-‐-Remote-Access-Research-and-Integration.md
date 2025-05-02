@@ -98,7 +98,7 @@ DNS = 8.8.8.8
 
 [Peer]
 PublicKey = <nginx public key>
-Endpoint = 10.0.17.48:51820
+Endpoint = 10.0.17.127:51820
 AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25
 ```

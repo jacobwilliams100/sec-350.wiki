@@ -1,4 +1,4 @@
-For this project, I decided to implement WireGuard as a VPN solution for the network.
+For this project, I decided to implement WireGuard as a VPN solution for the network. Ultimately, I was not successful. But I documented most of the actions I tried to get it to work.
 
 # Installing WireGuard on JUMP
 

@@ -20,7 +20,7 @@ On **edge02**  on DMZ-to-LAN we must open port 3389 to **172.16.150.3** (fw-mgmt
 
 ```set firewall name DMZ-to-LAN rule 5 destination port 3389,13389```
 
-```set firewall name DMZ-to-LAN rule 7 protocol tcp```
+```set firewall name DMZ-to-LAN rule 5 protocol tcp```
 
 ![image](https://github.com/user-attachments/assets/0723eae9-95c9-4292-a36c-7c33feed6245)
 
@@ -28,13 +28,13 @@ Don't forget to ```commit``` and ```save``
 
 Similarly, we must open up LAN-to-MGMT on FW-MGMT. Do:
 
-```set firewall name LAN-to-MGMT rule 4 action accept```
+```set firewall name LAN-to-MGMT rule 5 action accept```
 
-```set firewall name LAN-to-MGMT rule 4 description "RDP->MGMT"```
+```set firewall name LAN-to-MGMT rule 5 description "RDP->MGMT"```
 
-```set firewall name LAN-to-MGMT rule 4 destination port 3389```
+```set firewall name LAN-to-MGMT rule 5 destination port 3389```
 
-```set firewall name LAN-to-MGMT rule 4 protocol tcp```
+```set firewall name LAN-to-MGMT rule 5 protocol tcp```
 
 ![image](https://github.com/user-attachments/assets/460a3a31-6aca-4aa1-84ca-dbeae17ad619)
 

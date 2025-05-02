@@ -58,7 +58,7 @@ Lastly, open port with:
 
 ```sudo ufw allow 51820/udp```
 
-# Configure Firewall Rules on edge01
+# Configure Firewall Rules on Edge02
 
 We must add a new rule to allow WireGuard traffic from Traveler to NGINX. Do:
 

@@ -1,4 +1,4 @@
-## Domain Setup
+# Domain Setup
 
 Start by installing ADDS on MGMT02
 

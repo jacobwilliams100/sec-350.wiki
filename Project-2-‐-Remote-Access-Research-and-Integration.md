@@ -135,4 +135,13 @@ These the steps tried to resolve this issue:
 * Disabling firewalls on NGINX and traveler.
 * Used tools such as PortQry to test network connectivity between NGINX and traveler.
 * Enabled WireGuard logging to try to see what was happening when Traveler connected.
-* 
+
+# References
+
+https://www.wireguard.com/quickstart/
+
+https://markliversedge.blogspot.com/2023/09/wireguard-setup-for-dummies.html
+
+https://www.netmaker.io/resources/wireguard-vpn
+
+https://www.digitalocean.com/community/tutorials/how-to-set-up-wireguard-on-ubuntu-20-04

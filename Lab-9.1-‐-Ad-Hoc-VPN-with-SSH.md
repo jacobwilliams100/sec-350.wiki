@@ -53,4 +53,3 @@ Log in as the named account from earlier
 Connection has opened
 
 ![image](https://github.com/user-attachments/assets/2ced2aa8-4df5-4883-9295-7d56f92375d0)
-

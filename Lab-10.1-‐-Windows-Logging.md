@@ -8,13 +8,13 @@ Then on FW-MGMT we must open many ports to allow active directory to join and fu
 
 ```set firewall name LAN-to-MGMT rule 40 action accept```
 
-```set firewall name LAN-to-MGMT rule 40 description 'AD->MGMT02'```
+```set firewall name LAN-to-MGMT rule 40 description AD->MGMT02```
 
 ```set firewall name LAN-to-MGMT rule 40 destination address 172.16.200.11```
 
-```set firewall name LAN-to-MGMT rule 40 protocol tcp_udp```
-
 ```set firewall name LAN-to-MGMT rule 40 destination port '53,88,123,135,137-139,389,445,464,636,1024-65535,3268,3269'```
+
+```set firewall name LAN-to-MGMT rule 40 protocol tcp_udp```
 
 ```set firewall name LAN-to-MGMT rule 40 source address ```172.16.150.0/24```
 

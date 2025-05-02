@@ -30,8 +30,20 @@ We can learn how to created Wazuh Agents on Windows by opening the web interface
 
 ![image](https://github.com/user-attachments/assets/0fc94e5d-1fa9-4b53-b653-287962db6b2c)
 
-Run these commands on **wks01** and **mgmt02** in **Elevated Powershell** to add Wazuh Agents
+Run these commands on **wks01** and **mgmt02** in **Elevated Powershell** to add Wazuh Agents. You will need to temporarily grant internet access to **mgmt02** for this to work.
 
 ![image](https://github.com/user-attachments/assets/b41f7ae3-6611-43ba-8632-93fefc195524)
 
 They should both appear in the dashboard like this.
+
+![image](https://github.com/user-attachments/assets/682817ad-1dbc-4622-abc2-0ef28d1d8fcd)
+
+Then, you can begin viewing security logs from these windows VMs in Wazuh.
+
+![image](https://github.com/user-attachments/assets/77cf51ab-2fa3-4fa7-88c8-edcb149f5b23)
+
+![image](https://github.com/user-attachments/assets/165fe2e2-d915-4c11-950c-ceb22dd54dc7)
+
+One more note, getting more advanced logs about remote logons required a minor modification to the . Credit to Bappe Sarker for figuring this out.
+
+https://medium.com/@bappesarker2010/a-practical-guide-for-comprehensive-windows-defender-and-rdp-log-monitoring-using-wazuh-siem-0645dba45f47

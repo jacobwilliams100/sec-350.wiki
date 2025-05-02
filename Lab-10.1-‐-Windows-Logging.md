@@ -1,6 +1,4 @@
-## Install Active Directory Domain Services on mgmt02. Join wks1 to your new domain. Provide a screenshot showing a whoami and an ipconfig /all on wsk1 that indicates you are logged in as a domain user yourname-user@yourdomain.local
-
-Start by installing ADDS
+Start by installing ADDS on MGMT02
 
 ![image](https://github.com/user-attachments/assets/20d9069a-113c-4349-854a-72e313f6a5cd)
 

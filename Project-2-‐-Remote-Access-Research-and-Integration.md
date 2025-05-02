@@ -112,3 +112,7 @@ Fill the Public and Private Key slots with the ones  that come with the file, gi
 ![image](https://github.com/user-attachments/assets/52b64426-eb5c-4bdf-9716-380bfcf7e4e1)
 
 # Connect and Test
+
+
+
+# Troubleshooting
